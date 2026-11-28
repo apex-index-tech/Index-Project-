@@ -1,0 +1,1595 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ملخص شامل لمادة الإحصاء 1 من البداية حتى الانحراف المعياري">
+<title>الإحصاء 1 | القوانين والملخص الشامل</title>
+
+<style>
+:root {
+    --primary: #174a86;
+    --primary-light: #eaf2fc;
+    --text: #202b3c;
+    --muted: #65748a;
+    --border: #dce4ee;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --accent: #d69b2d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.9;
+}
+
+header {
+    background: linear-gradient(135deg, #102d50, #2463a8);
+    color: white;
+    padding: 35px 18px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin: 0 0 7px;
+}
+
+header p {
+    margin: 0;
+    color: #dbeaff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 22px auto;
+    padding: 0 14px;
+}
+
+/* قائمة التنقل */
+
+.navigation {
+    background: white;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+/* الأقسام */
+
+.section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 21px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: 21px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 9px;
+    margin: 0 0 17px;
+}
+
+.sub-title {
+    font-size: 17px;
+    color: #24466f;
+    margin: 20px 0 9px;
+}
+
+p {
+    margin: 8px 0;
+}
+
+ul {
+    padding-right: 23px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* صناديق القوانين */
+
+.law {
+    background: #fbfcff;
+    border: 1px solid #e3eaf3;
+    border-radius: 11px;
+    padding: 13px;
+    margin: 12px 0;
+}
+
+.law-title {
+    font-weight: bold;
+    color: #254a78;
+    margin-bottom: 8px;
+}
+
+.formula {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+    gap: 9px;
+    margin: 14px auto;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: clamp(18px, 3vw, 23px);
+    color: #132943;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+/* تصميم الكسور: بسط ومقام */
+
+.frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.35;
+    white-space: nowrap;
+    min-width: 28px;
+}
+
+.frac .top {
+    border-bottom: 1.7px solid currentColor;
+    padding: 0 7px 3px;
+}
+
+.frac .bottom {
+    padding: 3px 7px 0;
+}
+
+.small-frac {
+    font-size: .85em;
+}
+
+/* توضيح الرموز */
+
+.symbols {
+    background: #eef4fb;
+    border-right: 3px solid var(--primary);
+    border-radius: 6px;
+    padding: 8px 11px;
+    color: #475b76;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+/* ملاحظات */
+
+.note {
+    background: #fff8e9;
+    border-right: 4px solid var(--accent);
+    padding: 11px;
+    margin: 13px 0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.info {
+    background: #edf5ff;
+    border-right: 4px solid #4686ce;
+    padding: 11px;
+    margin: 13px 0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* الجداول */
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 13px 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 400px;
+    text-align: center;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 9px;
+}
+
+th {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* تعريفات */
+
+.definition {
+    padding: 11px 13px;
+    border-right: 3px solid #8ba8ca;
+    background: #f7f9fc;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+/* الرموز */
+
+.tag {
+    display: inline-block;
+    background: #eaf2fc;
+    color: var(--primary);
+    border-radius: 5px;
+    padding: 1px 7px;
+    margin: 2px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.actions button {
+    background: var(--primary);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .section {
+        padding: 14px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    .formula {
+        gap: 5px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header {
+        background: #173e6c !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .navigation,
+    .actions {
+        display: none;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .section {
+        box-shadow: none;
+        break-inside: auto;
+        border-color: #bbb;
+    }
+
+    .law {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>الإحصاء 1</h1>
+    <p>ملخص المادة والقوانين من البداية حتى الانحراف المعياري</p>
+    <p>Statistics 1</p>
+</header>
+
+<main class="container">
+
+<nav class="navigation">
+    <a href="#intro">مقدمة الإحصاء</a>
+    <a href="#data">البيانات والمتغيرات</a>
+    <a href="#frequency">الجداول التكرارية</a>
+    <a href="#central">النزعة المركزية</a>
+    <a href="#arithmetic">الوسط الحسابي</a>
+    <a href="#median">الوسيط</a>
+    <a href="#mode">المنوال</a>
+    <a href="#harmonic">الوسط التوافقي</a>
+    <a href="#dispersion">التشتت</a>
+    <a href="#quartiles">المدى الربيعي</a>
+    <a href="#deviation">الانحراف المتوسط</a>
+    <a href="#variance">التباين</a>
+    <a href="#standard">الانحراف المعياري</a>
+</nav>
+
+<!-- 1: INTRODUCTION -->
+
+<section class="section" id="intro">
+
+<h2 class="section-title">1- مقدمة في علم الإحصاء</h2>
+
+<div class="definition">
+    <b>تعريف الإحصاء:</b>
+    هو العلم الذي يهتم بجمع البيانات وتصنيفها وتلخيصها وعرضها وتحليلها، بهدف الوصول إلى نتائج علمية مقبولة تساعد في اتخاذ القرارات السليمة حول الظاهرة محل الدراسة.
+</div>
+
+<h3 class="sub-title">فروع علم الإحصاء</h3>
+
+<div class="law">
+    <div class="law-title">أولاً: الإحصاء الوصفي (Descriptive Statistics)</div>
+    يهتم بدراسة خصائص مجموعة معينة باستخدام الطرق الإحصائية، دون تعميم النتائج على مجموعات أخرى غير المجموعة المدروسة.
+</div>
+
+<div class="law">
+    <div class="law-title">ثانياً: الإحصاء الاستدلالي (Inferential Statistics)</div>
+    يهتم بدراسة خصائص عينة مسحوبة من مجتمع أو عدة مجتمعات، ثم استخدام النتائج لتعميم الاستنتاجات على المجتمع الأصلي.
+</div>
+
+<h3 class="sub-title">أهم خطوات جمع البيانات الإحصائية</h3>
+
+<ol>
+    <li>تحديد الهدف من الدراسة الإحصائية ودرجة الدقة المطلوبة.</li>
+    <li>تعريف مجتمع مشكلة البحث وتحديد وحدة جمع البيانات.</li>
+    <li>تحديد أسلوب جمع البيانات:
+        الحصر الشامل أو أسلوب العينة.</li>
+    <li>تحديد مصادر جمع البيانات: ميدانية أو تاريخية.</li>
+    <li>تحديد طريقة جمع البيانات: المقابلة الشخصية أو وسائل الاتصال.</li>
+    <li>تصميم استمارة جمع البيانات: استمارة بحث أو استمارة استبيان.</li>
+    <li>تصميم جداول تفريغ البيانات وتحديد أنواع المتغيرات والجداول.</li>
+    <li>تدريب الفريق المساعد في جمع البيانات.</li>
+    <li>عمل دراسة استطلاعية تجريبية.</li>
+    <li>وضع تصور مبدئي لقوانين ومعادلات تحليل البيانات.</li>
+</ol>
+
+</section>
+
+<!-- 2: DATA -->
+
+<section class="section" id="data">
+
+<h2 class="section-title">2- البيانات وأنواعها والمتغيرات</h2>
+
+<div class="definition">
+    <b>البيانات (Data):</b>
+    هي القراءات أو المشاهدات المتعلقة بالظاهرة محل الدراسة بعد قياسها أو ملاحظتها لجميع العناصر.
+</div>
+
+<h3 class="sub-title">أولاً: البيانات الكمية (Quantitative Data)</h3>
+
+هي البيانات التي تتعلق بالأرقام أو الكميات، مثل الأطوال والأوزان والزمن وأعداد العناصر.
+
+<div class="law">
+    <b>1- البيانات الكمية المنفصلة (Discrete)</b>
+    <p>تأخذ أعداداً صحيحة غير كسرية فقط.</p>
+    <p>مثال: عدد الأطفال، عدد السيارات، عدد الموظفين.</p>
+</div>
+
+<div class="law">
+    <b>2- البيانات الكمية المتصلة (Continuous)</b>
+    <p>يمكن أن تأخذ قيماً صحيحة أو كسرية.</p>
+    <p>مثال: الطول، الوزن، الزمن، الأعمار.</p>
+</div>
+
+<h3 class="sub-title">ثانياً: البيانات النوعية أو الوصفية (Qualitative Data)</h3>
+
+هي بيانات تتعلق بصفات أو خصائص العناصر، مثل الجنس ونوع السيارة وفصيلة الدم ومحل السكن.
+
+<div class="law">
+    <b>1- البيانات الثنائية (Binary / Dichotomous)</b>
+    <p>تنقسم الظاهرة إلى فئتين فقط.</p>
+    <p>مثال: ذكر وأنثى، متزوج وغير متزوج.</p>
+</div>
+
+<div class="law">
+    <b>2- البيانات غير الثنائية (Non-binary)</b>
+    <p>تنقسم الظاهرة إلى أكثر من فئتين.</p>
+    <p>مثال: فصائل الدم، محل الإقامة.</p>
+</div>
+
+<h3 class="sub-title">المتغيرات العشوائية (Random Variables)</h3>
+
+<div class="definition">
+    المتغير هو خاصية قابلة للقياس أو الملاحظة تأخذ قيماً مختلفة من عنصر إلى آخر، وترتبط بتجربة احتمالية.
+</div>
+
+<h3 class="sub-title">مصطلحات أساسية</h3>
+
+<ul>
+    <li><b>المجتمع الإحصائي:</b> جميع المفردات التي تشملها الدراسة.</li>
+    <li><b>العينة:</b> جزء من المجتمع يتم اختياره للدراسة.</li>
+    <li><b>المفردة:</b> عنصر واحد من عناصر المجتمع.</li>
+    <li><b>المشاهدة:</b> القيمة التي يتم تسجيلها للمفردة.</li>
+    <li><b>التكرار:</b> عدد مرات ظهور قيمة أو وقوع مشاهدات في فئة.</li>
+</ul>
+
+</section>
+
+<!-- 3: FREQUENCY TABLES -->
+
+<section class="section" id="frequency">
+
+<h2 class="section-title">3- الجداول والتوزيعات التكرارية</h2>
+
+<h3 class="sub-title">أولاً: الجدول التكراري البسيط</h3>
+
+يتكون من قيم المتغير وعدد مرات تكرار كل قيمة.
+
+<h3 class="sub-title">ثانياً: الجدول التكراري المبوب</h3>
+
+يتم تقسيم البيانات إلى فئات، وتسجيل عدد المشاهدات التي تقع داخل كل فئة.
+
+<div class="law">
+    <div class="law-title">1- المدى (Range)</div>
+    <div class="formula">
+        R = أكبر قيمة − أصغر قيمة
+    </div>
+    <div class="symbols">
+        R: المدى، وهو الفرق بين أكبر وأصغر مشاهدة.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">2- تحديد عدد الفئات (Classes)</div>
+    <p>يرمز لعدد الفئات بالرمز C.</p>
+    <p>وفقاً للشيت، يُحدد العدد وفقاً لرأي الباحث وطبيعة الدراسة وحجم البيانات، ويُفضّل غالباً أن يكون بين 5 و15 فئة.</p>
+</div>
+
+<div class="law">
+    <div class="law-title">3- طول الفئة (Length)</div>
+    <div class="formula">
+        L =
+        <span class="frac">
+            <span class="top">R</span>
+            <span class="bottom">C</span>
+        </span>
+    </div>
+    <div class="symbols">
+        L: طول الفئة — R: المدى — C: عدد الفئات.
+    </div>
+    <div class="info">
+        يمكن تقريب طول الفئة لرقم مناسب حتى تكون حدود الفئات سهلة وواضحة.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">4- حدود الفئة</div>
+    <div class="formula">
+        الحد الأعلى = الحد الأدنى + طول الفئة
+    </div>
+    <p>مثال:</p>
+    <p>إذا كان الحد الأدنى للفئة الأولى 55 وطول الفئة 5:</p>
+    <div class="formula">55 + 5 = 60</div>
+    <p>فتكون الفئة من 55 إلى أقل من 60.</p>
+</div>
+
+<div class="law">
+    <div class="law-title">5- مركز الفئة (Class Midpoint)</div>
+    <div class="formula">
+        مركز الفئة =
+        <span class="frac">
+            <span class="top">الحد الأدنى + الحد الأعلى</span>
+            <span class="bottom">2</span>
+        </span>
+    </div>
+    <div class="symbols">
+        m أو x: مركز الفئة.
+    </div>
+</div>
+
+<h3 class="sub-title">أنواع التكرارات</h3>
+
+<div class="law">
+    <div class="law-title">1- التكرار البسيط</div>
+    <p>يرمز له بالرمز f، وهو عدد المشاهدات الموجودة داخل الفئة.</p>
+</div>
+
+<div class="law">
+    <div class="law-title">2- التكرار النسبي (Relative Frequency)</div>
+    <div class="formula">
+        التكرار النسبي =
+        <span class="frac">
+            <span class="top">f</span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+    <div class="symbols">
+        f: تكرار الفئة — n: مجموع التكرارات.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">3- النسبة المئوية للتكرار</div>
+    <div class="formula">
+        النسبة المئوية = التكرار النسبي × 100%
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">4- التكرار المتجمع الصاعد</div>
+    <p>هو مجموع التكرارات من أول فئة حتى الفئة المطلوبة.</p>
+    <div class="formula">
+        F<sub>i</sub> = f<sub>1</sub> + f<sub>2</sub> + … + f<sub>i</sub>
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">5- التكرار المتجمع النسبي الصاعد</div>
+    <div class="formula">
+        <span class="frac">
+            <span class="top">التكرار المتجمع الصاعد</span>
+            <span class="bottom">مجموع التكرارات</span>
+        </span>
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">6- التكرار المتجمع الهابط</div>
+    <p>هو مجموع التكرارات ابتداءً من الفئة المطلوبة وحتى نهاية التوزيع.</p>
+</div>
+
+<div class="law">
+    <div class="law-title">7- التكرار المتجمع النسبي الهابط</div>
+    <div class="formula">
+        <span class="frac">
+            <span class="top">التكرار المتجمع الهابط</span>
+            <span class="bottom">مجموع التكرارات</span>
+        </span>
+    </div>
+</div>
+
+<div class="info">
+    مجموع التكرارات النسبية لجميع الفئات يساوي 1، ومجموع نسبها المئوية يساوي 100%.
+</div>
+
+<h3 class="sub-title">التمثيل البياني للتوزيعات المتجمعة</h3>
+
+<ul>
+    <li><b>المنحنى المتجمع الصاعد:</b> يمثل التكرارات المتجمعة الصاعدة على المحور الرأسي وحدود الفئات العليا على المحور الأفقي.</li>
+    <li><b>المنحنى المتجمع الهابط:</b> يمثل التكرارات المتجمعة الهابطة، ويبدأ من أعلى قيمة للتكرار المتجمع وينخفض تدريجياً.</li>
+</ul>
+
+</section>
+
+<!-- CENTRAL TENDENCY -->
+
+<section class="section" id="central">
+
+<h2 class="section-title">4- مقاييس النزعة المركزية (Central Tendency)</h2>
+
+<div class="definition">
+    هي مقاييس تحدد القيمة التي تتمركز حولها البيانات، وتساعد في تلخيص مجموعة كبيرة من القيم في قيمة واحدة تمثل مركز التوزيع.
+</div>
+
+<h3 class="sub-title">أهم مقاييس النزعة المركزية</h3>
+
+<ol>
+    <li>الوسط الحسابي (Arithmetic Mean).</li>
+    <li>الوسيط (Median).</li>
+    <li>المنوال (Mode).</li>
+    <li>الوسط المرجح (Weighted Mean).</li>
+    <li>الوسط التوافقي (Harmonic Mean).</li>
+</ol>
+
+</section>
+
+<!-- ARITHMETIC MEAN -->
+
+<section class="section" id="arithmetic">
+
+<h2 class="section-title">5- الوسط الحسابي (Arithmetic Mean)</h2>
+
+<div class="definition">
+    هو مجموع قيم المشاهدات مقسوماً على عددها.
+    ويرمز له بالرمز x̄.
+</div>
+
+<div class="law">
+    <div class="law-title">أولاً: الوسط الحسابي للبيانات غير المبوبة (المفردة)</div>
+
+    <div class="formula">
+        x̄ =
+        <span class="frac">
+            <span class="top">Σ x<sub>i</sub></span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+
+    <div class="formula">
+        x̄ =
+        <span class="frac">
+            <span class="top">x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub></span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        x̄: الوسط الحسابي — xᵢ: قيمة المشاهدة — n: عدد المشاهدات — Σ: المجموع.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">ثانياً: الوسط الحسابي للبيانات المبوبة (ذات الفئات)</div>
+
+    <div class="formula">
+        x̄ =
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub> m<sub>i</sub></span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        fᵢ: تكرار الفئة — mᵢ: مركز الفئة — Σfᵢ: مجموع التكرارات.
+    </div>
+
+    <div class="note">
+        عند حل السؤال نكوّن جدولاً يحتوي على الفئة، والتكرار، ومركز الفئة، وحاصل ضرب التكرار في مركز الفئة، ثم نحسب مجموع العمود الأخير ونقسمه على مجموع التكرارات.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">ثالثاً: الوسط الحسابي المرجح (الموزون)</div>
+
+    إذا كانت لدينا مجموعتان أو أكثر، ولكل مجموعة وسط حسابي وعدد أفراد مختلف، فإن الوسط الحسابي للمجموعات مجتمعة يكون:
+
+    <div class="formula">
+        x̄ =
+        <span class="frac">
+            <span class="top">N₁ x̄₁ + N₂ x̄₂</span>
+            <span class="bottom">N₁ + N₂</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        N₁: عدد أفراد المجموعة الأولى — N₂: عدد أفراد المجموعة الثانية — x̄₁: وسط المجموعة الأولى — x̄₂: وسط المجموعة الثانية.
+    </div>
+
+    <div class="info">
+        لأكثر من مجموعتين، نستمر في جمع حاصل ضرب عدد أفراد كل مجموعة في وسطها الحسابي، ثم نقسم على إجمالي عدد الأفراد.
+    </div>
+
+    <div class="formula">
+        x̄ =
+        <span class="frac">
+            <span class="top">Σ N<sub>i</sub> x̄<sub>i</sub></span>
+            <span class="bottom">Σ N<sub>i</sub></span>
+        </span>
+    </div>
+</div>
+
+<h3 class="sub-title">خصائص الوسط الحسابي</h3>
+
+<ul>
+    <li>يسهل حسابه.</li>
+    <li>يستخدم جميع قيم البيانات.</li>
+    <li>يدخل في حساب مقاييس إحصائية أخرى.</li>
+    <li>يتأثر بالقيم المتطرفة.</li>
+</ul>
+
+</section>
+
+<!-- MEDIAN -->
+
+<section class="section" id="median">
+
+<h2 class="section-title">6- الوسيط (Median)</h2>
+
+<div class="definition">
+    هو القيمة التي تقع في منتصف البيانات بعد ترتيبها تصاعدياً أو تنازلياً، بحيث تقسم البيانات إلى نصفين متساويين.
+</div>
+
+<h3 class="sub-title">أولاً: الوسيط للبيانات غير المبوبة</h3>
+
+<div class="law">
+    <div class="law-title">إذا كان عدد المشاهدات فردياً (n Odd)</div>
+
+    <div class="formula">
+        رتبة الوسيط =
+        <span class="frac">
+            <span class="top">n + 1</span>
+            <span class="bottom">2</span>
+        </span>
+    </div>
+
+    <p>قيمة الوسيط هي قيمة المشاهدة الموجودة في هذه الرتبة بعد ترتيب البيانات.</p>
+</div>
+
+<div class="law">
+    <div class="law-title">إذا كان عدد المشاهدات زوجياً (n Even)</div>
+
+    <div class="formula">
+        الوسيط =
+        <span class="frac">
+            <span class="top">قيمة المشاهدة عند الرتبة n⁄2 + قيمة المشاهدة عند الرتبة (n⁄2)+1</span>
+            <span class="bottom">2</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        n: عدد المشاهدات. يجب ترتيب البيانات قبل تحديد الوسيط.
+    </div>
+</div>
+
+<div class="note">
+    عملياً، نرتب القيم من الأصغر إلى الأكبر. لو العدد فردي نأخذ القيمة الموجودة في المنتصف، ولو زوجي نحسب متوسط القيمتين الموجودتين في المنتصف.
+</div>
+
+<h3 class="sub-title">ثانياً: الوسيط للبيانات المبوبة</h3>
+
+<div class="law">
+
+    <div class="law-title">قانون الوسيط للبيانات المبوبة</div>
+
+    <div class="formula">
+        Median = L +
+        W ×
+        <span class="frac">
+            <span class="top">n⁄2 − C</span>
+            <span class="bottom">f</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        L: الحد الأدنى الحقيقي لفئة الوسيط — W: طول الفئة — n: مجموع التكرارات — C: التكرار المتجمع السابق لفئة الوسيط — f: تكرار فئة الوسيط.
+    </div>
+
+    <div class="note">
+        خطوات الحل:
+        <ol>
+            <li>احسب مجموع التكرارات n.</li>
+            <li>احسب رتبة الوسيط: n مقسومة على 2.</li>
+            <li>حدد الفئة التي تحتوي على هذه الرتبة من التكرار المتجمع الصاعد.</li>
+            <li>حدد L وW وC وf.</li>
+            <li>عوّض في القانون.</li>
+        </ol>
+    </div>
+</div>
+
+</section>
+
+<!-- MODE -->
+
+<section class="section" id="mode">
+
+<h2 class="section-title">7- المنوال (Mode)</h2>
+
+<div class="definition">
+    هو القيمة الأكثر تكراراً في مجموعة البيانات.
+</div>
+
+<div class="law">
+    <div class="law-title">أولاً: المنوال للبيانات غير المبوبة</div>
+
+    <div class="formula">
+        Mo = القيمة ذات أكبر تكرار
+    </div>
+
+    <p>مثال: 2 ، 3 ، 3 ، 4 ، 5 ، 5 ، 5 ، 6.</p>
+    <p>المنوال = 5 لأنه الأكثر تكراراً.</p>
+</div>
+
+<div class="law">
+    <div class="law-title">ثانياً: المنوال للبيانات المبوبة</div>
+
+    <p>أولاً نحدد الفئة المنوالية، وهي الفئة ذات أكبر تكرار.</p>
+
+    <div class="formula">
+        Mo = L +
+        W ×
+        <span class="frac">
+            <span class="top">f<sub>m</sub> − f<sub>prev</sub></span>
+            <span class="bottom">
+                (f<sub>m</sub> − f<sub>prev</sub>) +
+                (f<sub>m</sub> − f<sub>next</sub>)
+            </span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        L: الحد الأدنى لفئة المنوال — W: طول الفئة — fₘ: تكرار الفئة المنوالية — fprev: تكرار الفئة السابقة — fnext: تكرار الفئة التالية.
+    </div>
+</div>
+
+<h3 class="sub-title">العلاقة بين الوسط الحسابي والوسيط والمنوال</h3>
+
+<div class="law">
+    <div class="law-title">العلاقة التجريبية</div>
+
+    <div class="formula">
+        الوسط − المنوال = 3 × (الوسط − الوسيط)
+    </div>
+
+    <div class="formula">
+        x̄ − Mo = 3(x̄ − Med)
+    </div>
+
+    <div class="formula">
+        Mo = 3Med − 2x̄
+    </div>
+
+    <div class="symbols">
+        x̄: الوسط الحسابي — Mo: المنوال — Med: الوسيط.
+    </div>
+</div>
+
+<h3 class="sub-title">أشكال التوزيعات وعلاقة مقاييس النزعة المركزية بها</h3>
+
+<div class="law">
+    <b>1- التوزيع المتماثل (Normal Distribution)</b>
+    <div class="formula">
+        الوسط = الوسيط = المنوال
+    </div>
+    <p>تتساوى المقاييس الثلاثة في التوزيع المتماثل.</p>
+</div>
+
+<div class="law">
+    <b>2- التوزيع المنحرف إلى اليمين (Positive Skew)</b>
+    <div class="formula">
+        المنوال &lt; الوسيط &lt; الوسط الحسابي
+    </div>
+    <p>يكون الذيل طويلاً ناحية اليمين وتتجمع معظم القيم ناحية اليسار.</p>
+</div>
+
+<div class="law">
+    <b>3- التوزيع المنحرف إلى اليسار (Negative Skew)</b>
+    <div class="formula">
+        الوسط الحسابي &lt; الوسيط &lt; المنوال
+    </div>
+    <p>يكون الذيل طويلاً ناحية اليسار وتتجمع معظم القيم ناحية اليمين.</p>
+</div>
+
+</section>
+
+<!-- HARMONIC MEAN -->
+
+<section class="section" id="harmonic">
+
+<h2 class="section-title">8- الوسط التوافقي (Harmonic Mean)</h2>
+
+<div class="definition">
+    هو أحد مقاييس النزعة المركزية، ويُستخدم في بعض التطبيقات التي تعتمد على مقلوبات القيم، وهو مقلوب الوسط الحسابي لمقلوبات القيم.
+</div>
+
+<div class="law">
+    <div class="law-title">أولاً: الوسط التوافقي للبيانات غير المبوبة</div>
+
+    <div class="formula">
+        H =
+        <span class="frac">
+            <span class="top">n</span>
+            <span class="bottom">
+                Σ
+                <span class="frac small-frac">
+                    <span class="top">1</span>
+                    <span class="bottom">x<sub>i</sub></span>
+                </span>
+            </span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        H: الوسط التوافقي — n: عدد القيم — xᵢ: قيمة المشاهدة.
+    </div>
+
+    <div class="note">
+        شرط استخدام القانون: ألا تساوي أي قيمة من القيم صفراً.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">ثانياً: الوسط التوافقي للبيانات المبوبة</div>
+
+    <div class="formula">
+        H =
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub></span>
+            <span class="bottom">
+                Σ
+                <span class="frac small-frac">
+                    <span class="top">f<sub>i</sub></span>
+                    <span class="bottom">x<sub>i</sub></span>
+                </span>
+            </span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        fᵢ: تكرار الفئة — xᵢ: مركز الفئة — Σfᵢ: مجموع التكرارات.
+    </div>
+</div>
+
+<h3 class="sub-title">مزايا الوسط التوافقي</h3>
+
+<ul>
+    <li>بساطة فكرته.</li>
+    <li>خضوعه للعمليات الحسابية.</li>
+    <li>استناده إلى جميع البيانات.</li>
+    <li>لا يتأثر كثيراً بالأخطاء المعينة.</li>
+</ul>
+
+<h3 class="sub-title">عيوب الوسط التوافقي</h3>
+
+<ul>
+    <li>توجد بعض الصعوبة في حسابه.</li>
+    <li>لا يمكن حسابه للتوزيعات التكرارية المفتوحة.</li>
+    <li>لا يمكن حسابه إذا كانت إحدى القيم تساوي صفراً.</li>
+    <li>لا يمكن حسابه للمتغيرات الوصفية.</li>
+    <li>لا يمكن حسابه عند فقدان قيمة أو أكثر.</li>
+</ul>
+
+</section>
+
+<!-- DISPERSION -->
+
+<section class="section" id="dispersion">
+
+<h2 class="section-title">9- مقاييس التشتت (Measures of Dispersion)</h2>
+
+<div class="definition">
+    هي مقاييس عددية تهتم بقياس مدى تباعد البيانات فيما بينها، وتوضح مدى انتشار القيم حول القيمة المركزية.
+</div>
+
+<p>كلما كانت قيم التشتت صغيرة كانت البيانات أكثر تقارباً وتجانساً، وكلما زادت كان انتشار القيم أكبر.</p>
+
+<p>أهم المقاييس التي يتناولها الجزء المطلوب:</p>
+
+<ol>
+    <li>المدى.</li>
+    <li>نصف المدى الربيعي.</li>
+    <li>الانحراف المتوسط.</li>
+    <li>التباين.</li>
+    <li>الانحراف المعياري.</li>
+</ol>
+
+</section>
+
+<!-- RANGE -->
+
+<section class="section" id="range">
+
+<h2 class="section-title">10- المدى (Range)</h2>
+
+<div class="definition">
+    هو الفرق بين أكبر قيمة وأصغر قيمة في مجموعة البيانات.
+</div>
+
+<div class="law">
+    <div class="law-title">أولاً: المدى للبيانات غير المبوبة</div>
+
+    <div class="formula">
+        R = أكبر قيمة − أصغر قيمة
+    </div>
+
+    <div class="symbols">
+        R: المدى.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">ثانياً: المدى للبيانات المبوبة في فئات</div>
+
+    وفق الصيغة المستخدمة في أمثلة الشيت:
+
+    <div class="formula">
+        R = مركز الفئة الأخيرة − مركز الفئة الأولى
+    </div>
+
+    <div class="symbols">
+        R: المدى — مركز الفئة: متوسط حدي الفئة.
+    </div>
+</div>
+
+<h3 class="sub-title">خصائص المدى</h3>
+
+<ul>
+    <li>سهل الحساب.</li>
+    <li>يعتمد على أكبر وأصغر قيمة فقط.</li>
+    <li>قد يتأثر بالقيم المتطرفة.</li>
+    <li>لا يعبر عن جميع قيم مجموعة البيانات.</li>
+</ul>
+
+</section>
+
+<!-- QUARTILES -->
+
+<section class="section" id="quartiles">
+
+<h2 class="section-title">11- نصف المدى الربيعي (Semi-Interquartile Range)</h2>
+
+<div class="definition">
+    يعتمد على الربيع الأول Q₁ والربيع الثالث Q₃، ويهتم بتشتت النصف الأوسط من البيانات دون التركيز على القيم المتطرفة.
+</div>
+
+<h3 class="sub-title">أولاً: الربيعات للبيانات غير المبوبة</h3>
+
+<p>نرتب البيانات تصاعدياً قبل حساب الربيعات.</p>
+
+<div class="law">
+    <div class="law-title">رتب الربيعات وفق الطريقة المستخدمة في الشيت</div>
+
+    <div class="formula">
+        رتبة Q₁ =
+        <span class="frac">
+            <span class="top">n</span>
+            <span class="bottom">4</span>
+        </span>
+    </div>
+
+    <div class="formula">
+        رتبة Q₃ =
+        <span class="frac">
+            <span class="top">3n</span>
+            <span class="bottom">4</span>
+        </span>
+    </div>
+
+    <p>إذا كانت الرتبة عدداً صحيحاً، يتم أخذ متوسط قيمة تلك الرتبة والرتبة التي تليها حسب الطريقة الموضحة في أمثلة الشيت.</p>
+
+    <div class="formula">
+        Q₁ =
+        <span class="frac">
+            <span class="top">x<sub>(n⁄4)</sub> + x<sub>(n⁄4 + 1)</sub></span>
+            <span class="bottom">2</span>
+        </span>
+    </div>
+
+    <div class="formula">
+        Q₃ =
+        <span class="frac">
+            <span class="top">x<sub>(3n⁄4)</sub> + x<sub>(3n⁄4 + 1)</sub></span>
+            <span class="bottom">2</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        Q₁: الربيع الأول — Q₃: الربيع الثالث — n: عدد المشاهدات — x: قيمة المشاهدة في الرتبة المحددة.
+    </div>
+</div>
+
+<h3 class="sub-title">ثانياً: الربيعات للبيانات المبوبة</h3>
+
+<div class="law">
+    <div class="law-title">قانون الربيع الأول</div>
+
+    <div class="formula">
+        Q₁ = L +
+        W ×
+        <span class="frac">
+            <span class="top">n⁄4 − C</span>
+            <span class="bottom">f</span>
+        </span>
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">قانون الربيع الثالث</div>
+
+    <div class="formula">
+        Q₃ = L +
+        W ×
+        <span class="frac">
+            <span class="top">3n⁄4 − C</span>
+            <span class="bottom">f</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        L: الحد الأدنى الحقيقي لفئة الربيع — W: طول الفئة — n: مجموع التكرارات — C: التكرار المتجمع السابق لفئة الربيع — f: تكرار فئة الربيع.
+    </div>
+</div>
+
+<h3 class="sub-title">قانون نصف المدى الربيعي</h3>
+
+<div class="law">
+    <div class="formula">
+        Q =
+        <span class="frac">
+            <span class="top">Q₃ − Q₁</span>
+            <span class="bottom">2</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        Q: نصف المدى الربيعي — Q₁: الربيع الأول — Q₃: الربيع الثالث.
+    </div>
+</div>
+
+<h3 class="sub-title">مميزات وعيوب نصف المدى الربيعي</h3>
+
+<ul>
+    <li><b>الميزة:</b> لا يتأثر كثيراً بالقيم الشاذة أو المتطرفة.</li>
+    <li><b>العيب:</b> لا يأخذ في الاعتبار جميع البيانات.</li>
+</ul>
+
+</section>
+
+<!-- MEAN DEVIATION -->
+
+<section class="section" id="deviation">
+
+<h2 class="section-title">12- الانحراف المتوسط (Mean Deviation)</h2>
+
+<div class="definition">
+    هو متوسط مجموع الانحرافات المطلقة للقيم عن الوسط الحسابي.
+</div>
+
+<div class="law">
+    <div class="law-title">أولاً: الانحراف المتوسط للبيانات غير المبوبة</div>
+
+    أولاً نحسب الوسط الحسابي، ثم نحسب انحراف كل قيمة عنه:
+
+    <div class="formula">
+        d = x<sub>i</sub> − x̄
+    </div>
+
+    بعد ذلك نحسب القيمة المطلقة لكل انحراف:
+
+    <div class="formula">
+        |d| = |x<sub>i</sub> − x̄|
+    </div>
+
+    <div class="formula">
+        M.D. =
+        <span class="frac">
+            <span class="top">Σ |d|</span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+
+    <div class="formula">
+        M.D. =
+        <span class="frac">
+            <span class="top">Σ |x<sub>i</sub> − x̄|</span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        M.D: الانحراف المتوسط — d: الانحراف — xᵢ: قيمة المشاهدة — x̄: الوسط الحسابي — n: عدد القيم.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">ثانياً: الانحراف المتوسط للبيانات المبوبة غير المجمعة</div>
+
+    <div class="formula">
+        M.D. =
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>|d<sub>i</sub>|</span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+    </div>
+
+    <div class="formula">
+        M.D. =
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>|x<sub>i</sub> − x̄|</span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        fᵢ: التكرار — xᵢ: القيمة — x̄: الوسط الحسابي — dᵢ: الانحراف — Σfᵢ: مجموع التكرارات.
+    </div>
+</div>
+
+<div class="info">
+    عند حل البيانات المبوبة نحتاج إلى حساب الوسط الحسابي أولاً، ثم إيجاد الانحراف المطلق لكل قيمة عن الوسط، وضربه في التكرار، ثم جمع الناتج وقسمته على مجموع التكرارات.
+</div>
+
+<h3 class="sub-title">ملاحظات مهمة أثناء الحل</h3>
+
+<ul>
+    <li>نستخدم القيمة المطلقة للانحراف حتى لا تلغي الانحرافات الموجبة الانحرافات السالبة.</li>
+    <li>يُحسب الوسط الحسابي قبل حساب الانحراف المتوسط.</li>
+    <li>في الجداول المبوبة نضرب الانحراف المطلق في التكرار.</li>
+</ul>
+
+</section>
+
+<!-- VARIANCE -->
+
+<section class="section" id="variance">
+
+<h2 class="section-title">13- التباين (Variance)</h2>
+
+<div class="definition">
+    هو متوسط مربعات انحرافات القيم عن الوسط الحسابي، ويُعد من أهم مقاييس التشتت.
+</div>
+
+<h3 class="sub-title">أولاً: التباين للبيانات غير المبوبة</h3>
+
+<div class="law">
+    <div class="law-title">التباين للمجتمع - الصيغة الأولى</div>
+
+    <div class="formula">
+        v² =
+        <span class="frac">
+            <span class="top">Σ (x<sub>i</sub> − x̄)²</span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+
+    <div class="law-title">التباين للمجتمع - الصيغة الثانية</div>
+
+    <div class="formula">
+        v² =
+        <span class="frac">
+            <span class="top">Σ x<sub>i</sub>²</span>
+            <span class="bottom">n</span>
+        </span>
+        −
+        (
+        <span class="frac">
+            <span class="top">Σ x<sub>i</sub></span>
+            <span class="bottom">n</span>
+        </span>
+        )²
+    </div>
+
+    <div class="symbols">
+        v²: تباين المجتمع — xᵢ: قيمة المشاهدة — x̄: الوسط الحسابي — n: عدد المشاهدات.
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">التباين للعينة</div>
+
+    <div class="formula">
+        s² =
+        <span class="frac">
+            <span class="top">Σ (x<sub>i</sub> − x̄)²</span>
+            <span class="bottom">n − 1</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        s²: تباين العينة — xᵢ: قيمة المشاهدة — x̄: الوسط الحسابي للعينة — n: عدد المشاهدات.
+    </div>
+
+    <div class="note">
+        انتبه جيداً: عند حساب تباين العينة يكون المقام n − 1، أما في تباين المجتمع فيكون المقام n.
+    </div>
+</div>
+
+<h3 class="sub-title">ثانياً: التباين للبيانات المبوبة</h3>
+
+<div class="law">
+    <div class="law-title">الصيغة الأولى</div>
+
+    <div class="formula">
+        v² =
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>(x<sub>i</sub> − x̄)²</span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+    </div>
+
+    <div class="law-title">الصيغة الثانية</div>
+
+    <div class="formula">
+        v² =
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>x<sub>i</sub>²</span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+        −
+        (
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>x<sub>i</sub></span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+        )²
+    </div>
+
+    <div class="symbols">
+        fᵢ: تكرار الفئة — xᵢ: قيمة الفئة أو مركزها — x̄: الوسط الحسابي — Σfᵢ: مجموع التكرارات.
+    </div>
+</div>
+
+<h3 class="sub-title">خواص التباين</h3>
+
+<ul>
+    <li>سهل الحساب نسبياً باستخدام الصيغ المختصرة.</li>
+    <li>يعتبر من أهم مقاييس التشتت.</li>
+    <li>وحدته تساوي مربع وحدة قياس البيانات.</li>
+</ul>
+
+</section>
+
+<!-- STANDARD DEVIATION -->
+
+<section class="section" id="standard">
+
+<h2 class="section-title">14- الانحراف المعياري (Standard Deviation)</h2>
+
+<div class="definition">
+    هو الجذر التربيعي للتباين، ويقيس مدى ابتعاد القيم عن الوسط الحسابي.
+    كلما اقتربت القيم من الوسط الحسابي قل الانحراف المعياري، وكلما ابتعدت زادت قيمته.
+</div>
+
+<h3 class="sub-title">أولاً: الانحراف المعياري للبيانات غير المبوبة</h3>
+
+<div class="law">
+    <div class="law-title">انحراف المجتمع المعياري - الصيغة الأولى</div>
+
+    <div class="formula">
+        v =
+        √
+        <span class="frac">
+            <span class="top">Σ (x<sub>i</sub> − x̄)²</span>
+            <span class="bottom">n</span>
+        </span>
+    </div>
+
+    <div class="law-title">انحراف المجتمع المعياري - الصيغة الثانية</div>
+
+    <div class="formula">
+        v = √
+        [
+        <span class="frac">
+            <span class="top">Σ x<sub>i</sub>²</span>
+            <span class="bottom">n</span>
+        </span>
+        −
+        (
+        <span class="frac">
+            <span class="top">Σ x<sub>i</sub></span>
+            <span class="bottom">n</span>
+        </span>
+        )²
+        ]
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">الانحراف المعياري للعينة</div>
+
+    <div class="formula">
+        s =
+        √
+        <span class="frac">
+            <span class="top">Σ (x<sub>i</sub> − x̄)²</span>
+            <span class="bottom">n − 1</span>
+        </span>
+    </div>
+
+    <div class="symbols">
+        s: الانحراف المعياري للعينة — n: عدد المشاهدات — xᵢ: قيمة المشاهدة — x̄: الوسط الحسابي.
+    </div>
+</div>
+
+<h3 class="sub-title">ثانياً: الانحراف المعياري للبيانات المبوبة</h3>
+
+<div class="law">
+    <div class="law-title">الصيغة الأولى</div>
+
+    <div class="formula">
+        v =
+        √
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>(x<sub>i</sub> − x̄)²</span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+    </div>
+</div>
+
+<div class="law">
+    <div class="law-title">الصيغة الثانية</div>
+
+    <div class="formula">
+        v = √
+        [
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>x<sub>i</sub>²</span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+        −
+        (
+        <span class="frac">
+            <span class="top">Σ f<sub>i</sub>x<sub>i</sub></span>
+            <span class="bottom">Σ f<sub>i</sub></span>
+        </span>
+        )²
+        ]
+    </div>
+
+    <div class="symbols">
+        v: الانحراف المعياري للمجتمع — fᵢ: التكرار — xᵢ: القيمة أو مركز الفئة — x̄: الوسط الحسابي.
+    </div>
+</div>
+
+<h3 class="sub-title">العلاقة بين التباين والانحراف المعياري</h3>
+
+<div class="law">
+    <div class="formula">
+        الانحراف المعياري = √ التباين
+    </div>
+
+    <div class="formula">
+        v = √v²
+    </div>
+
+    <div class="formula">
+        s = √s²
+    </div>
+</div>
+
+<div class="note">
+    <b>مهم جداً في الامتحان:</b>
+    عند الانتقال من التباين إلى الانحراف المعياري نضع الجذر التربيعي على كامل قانون التباين، وليس على جزء منه فقط.
+</div>
+
+</section>
+
+<!-- SYMBOLS -->
+
+<section class="section" id="symbols">
+
+<h2 class="section-title">15- دليل الرموز الإحصائية</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>الرمز</th>
+            <th>معناه</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>xᵢ</td><td>قيمة المشاهدة أو المتغير</td></tr>
+        <tr><td>x̄</td><td>الوسط الحسابي</td></tr>
+        <tr><td>n</td><td>عدد المشاهدات</td></tr>
+        <tr><td>N</td><td>عدد أفراد المجتمع أو المجموعة</td></tr>
+        <tr><td>fᵢ</td><td>تكرار الفئة</td></tr>
+        <tr><td>Σ</td><td>المجموع</td></tr>
+        <tr><td>C</td><td>عدد الفئات</td></tr>
+        <tr><td>L</td><td>بداية الفئة أو حدها الأدنى بحسب القانون</td></tr>
+        <tr><td>W</td><td>طول الفئة</td></tr>
+        <tr><td>mᵢ</td><td>مركز الفئة</td></tr>
+        <tr><td>F</td><td>التكرار المتجمع</td></tr>
+        <tr><td>R</td><td>المدى</td></tr>
+        <tr><td>H</td><td>الوسط التوافقي</td></tr>
+        <tr><td>Q₁</td><td>الربيع الأول</td></tr>
+        <tr><td>Q₃</td><td>الربيع الثالث</td></tr>
+        <tr><td>Q</td><td>نصف المدى الربيعي</td></tr>
+        <tr><td>Mo</td><td>المنوال</td></tr>
+        <tr><td>Med</td><td>الوسيط</td></tr>
+        <tr><td>M.D</td><td>الانحراف المتوسط</td></tr>
+        <tr><td>d</td><td>الانحراف عن الوسط الحسابي</td></tr>
+        <tr><td>v²</td><td>تباين المجتمع</td></tr>
+        <tr><td>s²</td><td>تباين العينة</td></tr>
+        <tr><td>v</td><td>الانحراف المعياري للمجتمع</td></tr>
+        <tr><td>s</td><td>الانحراف المعياري للعينة</td></tr>
+        <tr><td>| |</td><td>القيمة المطلقة</td></tr>
+        <tr><td>√</td><td>الجذر التربيعي</td></tr>
+        <tr><td>²</td><td>مربع القيمة</td></tr>
+    </tbody>
+</table>
+</div>
+
+</section>
+
+<!-- QUICK REVIEW -->
+
+<section class="section">
+
+<h2 class="section-title">مراجعة سريعة قبل الامتحان</h2>
+
+<div class="law">
+    <b>الوسط الحسابي:</b>
+    مجموع القيم على عددها.
+</div>
+
+<div class="law">
+    <b>الوسيط:</b>
+    ترتيب البيانات ثم تحديد القيمة الوسطى.
+</div>
+
+<div class="law">
+    <b>المنوال:</b>
+    القيمة ذات أكبر تكرار.
+</div>
+
+<div class="law">
+    <b>الوسط التوافقي:</b>
+    عدد القيم على مجموع مقلوباتها.
+</div>
+
+<div class="law">
+    <b>المدى:</b>
+    أكبر قيمة ناقص أصغر قيمة.
+</div>
+
+<div class="law">
+    <b>نصف المدى الربيعي:</b>
+    الفرق بين الربيع الثالث والأول مقسوماً على 2.
+</div>
+
+<div class="law">
+    <b>الانحراف المتوسط:</b>
+    متوسط الانحرافات المطلقة.
+</div>
+
+<div class="law">
+    <b>التباين:</b>
+    متوسط مربعات الانحرافات.
+</div>
+
+<div class="law">
+    <b>الانحراف المعياري:</b>
+    الجذر التربيعي للتباين.
+</div>
+
+</section>
+
+<div class="actions">
+    <button onclick="window.print()">طباعة / حفظ PDF</button>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">العودة للأعلى</button>
+</div>
+
+</main>
+
+<footer>
+    الإحصاء 1 — ملخص المراجعة من بداية المادة حتى الانحراف المعياري
+</footer>
+
+</body>
+</html>
